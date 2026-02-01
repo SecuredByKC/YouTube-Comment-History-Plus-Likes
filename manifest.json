@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Comment History + Likes",
+  "version": "1.1.1",
+  "description": "View your YouTube comments and replies with like counts. Sort by most liked, newest, or oldest. Developed By: SecuredByKC",
+  "permissions": [
+    "identity",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.googleapis.com/*",
+    "https://myactivity.google.com/*"
+  ],
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://myactivity.google.com/*"
+      ],
+      "js": ["logger.js", "content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "oauth2": {
+    "client_id": "1004312797092-23q4um8ui6tdvcv077c03io234sfhi65.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/youtube.readonly",
+      "https://www.googleapis.com/auth/youtube.force-ssl"
+    ]
+  }
+}
